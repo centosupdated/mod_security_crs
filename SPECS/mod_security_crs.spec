@@ -1,11 +1,11 @@
 Summary: ModSecurity Rules
 Name: mod_security_crs
-Version: 3.0.0
-Release: 5%{?dist}
+Version: 3.3.0
+Release: 2%{?dist}
 License: ASL 2.0
 URL: https://www.owasp.org/index.php/Category:OWASP_ModSecurity_Core_Rule_Set_Project
 Group: System Environment/Daemons
-Source: https://github.com/SpiderLabs/owasp-modsecurity-crs/archive/v%{version}/owasp-modsecurity-crs-%{version}.tar.gz
+Source: https://github.com/coreruleset/coreruleset/archive/refs/tags/v%{version}.tar.gz
 BuildArch: noarch
 Requires: mod_security >= 2.8.0
 Obsoletes: mod_security_crs-extras < 3.0.0
@@ -14,7 +14,7 @@ Obsoletes: mod_security_crs-extras < 3.0.0
 This package provides the base rules for mod_security.
 
 %prep
-%setup -q -n owasp-modsecurity-crs-%{version}
+%setup -q -n coreruleset-%{version}
 
 %build
 
@@ -45,6 +45,9 @@ done
 %{_datarootdir}/mod_modsecurity_crs
 
 %changelog
+* Thu May 06 2021 Lubos Uhliarik <luhliari@redhat.com> - 3.3.0-2
+- Resolves: #1855858 - [RFE] update mod_security_crs to 3.3
+
 * Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
 
