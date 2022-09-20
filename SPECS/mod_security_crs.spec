@@ -3,7 +3,7 @@
 Summary: ModSecurity Rules
 Name: mod_security_crs
 Version: 2.2.9
-Release: 1%{?dist}
+Release: 3%{?dist}
 License: ASL 2.0
 URL: https://www.owasp.org/index.php/Category:OWASP_ModSecurity_Core_Rule_Set_Project
 Group: System Environment/Daemons
@@ -12,6 +12,8 @@ Group: System Environment/Daemons
 # wget --content-disposition https://github.com/SpiderLabs/owasp-modsecurity-crs/archive/2.2.9.tar.gz
 
 Source: owasp-modsecurity-crs-%{version}.tar.gz
+Patch0: mod_security_crs-response-status.patch
+
 BuildArch: noarch
 Requires: mod_security >= 2.7.0
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -31,6 +33,7 @@ This package provides supplementary rules for mod_security.
 
 %prep
 %setup -q -n owasp-modsecurity-crs-%{version}
+%patch0 -p1 -b.response-status
 
 %build
 
@@ -49,8 +52,9 @@ install -d %{buildroot}%{_prefix}/lib/modsecurity.d/slr_rules
 %endif
 
 install -m0644 modsecurity_crs_10_setup.conf.example %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/modsecurity_crs_10_config.conf
-install -m0644 base_rules/* %{buildroot}%{_prefix}/lib/modsecurity.d/base_rules/
-
+install -m0644 base_rules/*.conf %{buildroot}%{_prefix}/lib/modsecurity.d/base_rules/
+install -m0644 base_rules/*.data %{buildroot}%{_prefix}/lib/modsecurity.d/base_rules/
+install -m0644 base_rules/*.example %{buildroot}%{_prefix}/lib/modsecurity.d/base_rules/
 
 %if %with_extras
 install -m0644 optional_rules/* %{buildroot}%{_prefix}/lib/modsecurity.d/optional_rules/
@@ -82,6 +86,14 @@ rm -rf %{buildroot}
 %endif
 
 %changelog
+* Wed Sep 07 2022 Tomas Korbar <tkorbar@redhat.com> - 2.2.9-3
+- Fix application of the response status patch
+- Related: rhbz#2124200
+
+* Mon Sep 05 2022 Tomas Korbar <tkorbar@redhat.com> - 2.2.9-2
+- Move response status rule to earlier phase
+- Resolves: rhbz#2124200
+
 * Mon Apr 04 2016 Daniel Kopecek <dkopecek@redhat.com> - 2.2.9-1
 - Rebased to version 2.2.9
 - Fixed bogus date in the changelog
