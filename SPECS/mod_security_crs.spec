@@ -1,7 +1,7 @@
 Summary: ModSecurity Rules
 Name: mod_security_crs
 Version: 3.3.0
-Release: 2%{?dist}
+Release: 5%{?dist}
 License: ASL 2.0
 URL: https://www.owasp.org/index.php/Category:OWASP_ModSecurity_Core_Rule_Set_Project
 Group: System Environment/Daemons
@@ -9,12 +9,14 @@ Source: https://github.com/coreruleset/coreruleset/archive/refs/tags/v%{version}
 BuildArch: noarch
 Requires: mod_security >= 2.8.0
 Obsoletes: mod_security_crs-extras < 3.0.0
+Patch0: mod_security_crs-early-blocking.patch
 
 %description
 This package provides the base rules for mod_security.
 
 %prep
 %setup -q -n coreruleset-%{version}
+%patch0 -p1 -b.early_blocking
 
 %build
 
@@ -28,7 +30,8 @@ install -d %{buildroot}%{_datarootdir}/mod_modsecurity_crs/rules
 mv rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/activated_rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
 mv rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/activated_rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
 
-install -m0644 rules/* %{buildroot}%{_datarootdir}/mod_modsecurity_crs/rules/
+install -m0644 rules/*.conf %{buildroot}%{_datarootdir}/mod_modsecurity_crs/rules/
+install -m0644 rules/*.data %{buildroot}%{_datarootdir}/mod_modsecurity_crs/rules/
 mv crs-setup.conf.example %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/crs-setup.conf
 
 # activate base_rules
@@ -45,6 +48,18 @@ done
 %{_datarootdir}/mod_modsecurity_crs
 
 %changelog
+* Wed Sep 07 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-5
+- Fix application of early blocking patch
+- Related: rhbz#2101020
+
+* Mon Sep 05 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-4
+- Rebuild because of build system issue
+- Related: rhbz#2101020
+
+* Tue Aug 02 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-3
+- Backport early blocking feature
+- Resolves: rhbz#2101020
+
 * Thu May 06 2021 Lubos Uhliarik <luhliari@redhat.com> - 3.3.0-2
 - Resolves: #1855858 - [RFE] update mod_security_crs to 3.3
 
