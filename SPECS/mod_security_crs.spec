@@ -1,19 +1,21 @@
 Summary: ModSecurity Rules
 Name: mod_security_crs
 Version: 3.3.0
-Release: 3%{?dist}
+Release: 5%{?dist}
 License: ASL 2.0
 URL: https://www.owasp.org/index.php/Category:OWASP_ModSecurity_Core_Rule_Set_Project
 Source: https://github.com/coreruleset/coreruleset/archive/refs/tags/v%{version}.tar.gz
 BuildArch: noarch
 Requires: mod_security >= 2.8.0
 Obsoletes: mod_security_crs-extras < 3.0.0
+Patch0: mod_security_crs-early-blocking.patch
 
 %description
 This package provides the base rules for mod_security.
 
 %prep
 %setup -q -n coreruleset-%{version}
+%patch0 -p1 -b.early_blocking
 
 %build
 
@@ -44,6 +46,14 @@ done
 %{_datarootdir}/mod_modsecurity_crs
 
 %changelog
+* Fri Aug 05 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-5
+- Fix patch for early blocking
+- Related: rhbz#2115313
+
+* Thu Aug 04 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-4
+- Backport early blocking feature
+- Resolves: rhbz#2115313
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.3.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
