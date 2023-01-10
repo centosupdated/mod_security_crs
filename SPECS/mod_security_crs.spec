@@ -1,7 +1,7 @@
 Summary: ModSecurity Rules
 Name: mod_security_crs
-Version: 3.3.0
-Release: 5%{?dist}
+Version: 3.3.4
+Release: 1%{?dist}
 License: ASL 2.0
 URL: https://www.owasp.org/index.php/Category:OWASP_ModSecurity_Core_Rule_Set_Project
 Group: System Environment/Daemons
@@ -48,6 +48,10 @@ done
 %{_datarootdir}/mod_modsecurity_crs
 
 %changelog
+* Thu Dec 08 2022 Luboš Uhliarik <luhliari@redhat.com> - 3.3.4-1
+- new version 3.3.4
+- Resolves: #2141432 - [RFE] upgrade mod_security_crs to latest upstream 3.3.x
+
 * Wed Sep 07 2022 Tomas Korbar <tkorbar@redhat.com> - 3.3.0-5
 - Fix application of early blocking patch
 - Related: rhbz#2101020
